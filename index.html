@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YojiTech | Digital Portfolio</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind CSS (via CDN as a utility library) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              yoji: {
+                dark: '#1c1814',
+                gold: '#eab308',
+                purple: '#8b5cf6',
+                teal: '#14b8a6',
+                cream: '#d4d2cf',
+                gray: '#a8a29b'
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="antialiased selection:bg-yoji-gold selection:text-black">
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <div class="w-10 h-10 border-2 border-yoji-gold rounded-full flex items-center justify-center text-yoji-gold font-bold text-xl">
+              ♉
+            </div>
+            <span class="font-bold text-2xl tracking-tighter text-white">
+              YOJI<span class="text-yoji-gold">TECH</span>
+            </span>
+          </div>
+          
+          <!-- Desktop Menu -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a href="#home" class="text-yoji-gray hover:text-yoji-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+              <a href="#about" class="text-yoji-gray hover:text-yoji-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">About</a>
+              <a href="#services" class="text-yoji-gray hover:text-yoji-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Services</a>
+              <a href="#portfolio" class="text-yoji-gray hover:text-yoji-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Portfolio</a>
+              <a href="#contact" class="text-yoji-gray hover:text-yoji-gold px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Contact</a>
+            </div>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <div class="md:hidden">
+            <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-yoji-gray hover:text-white focus:outline-none">
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-yoji-dark border-b border-white/10 absolute w-full top-full left-0 shadow-xl">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a href="#home" class="mobile-link text-gray-300 hover:text-yoji-gold block px-3 py-2 rounded-md text-base font-medium">Home</a>
+          <a href="#about" class="mobile-link text-gray-300 hover:text-yoji-gold block px-3 py-2 rounded-md text-base font-medium">About</a>
+          <a href="#services" class="mobile-link text-gray-300 hover:text-yoji-gold block px-3 py-2 rounded-md text-base font-medium">Services</a>
+          <a href="#portfolio" class="mobile-link text-gray-300 hover:text-yoji-gold block px-3 py-2 rounded-md text-base font-medium">Portfolio</a>
+          <a href="#contact" class="mobile-link text-gray-300 hover:text-yoji-gold block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-yoji-dark">
+      <!-- Background Blobs -->
+      <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-yoji-purple rounded-full mix-blend-screen filter blur-[128px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-yoji-gold rounded-full mix-blend-screen filter blur-[128px]"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+        <h2 class="text-yoji-gold font-semibold tracking-widest text-lg md:text-xl mb-4 uppercase">
+          Not Just Tech
+        </h2>
+        <h1 class="text-5xl md:text-8xl font-extrabold text-white tracking-tight mb-6">
+          YOJI<span class="text-transparent bg-clip-text bg-gradient-to-r from-yoji-gold to-orange-500">TECH</span>
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-xl text-yoji-gray">
+          Empowering businesses through cutting-edge design and reliable technical solutions.
+        </p>
+        <p class="mt-2 text-lg text-white/80 font-medium">
+          Yoji Macadangdang — CEO & TechLead
+        </p>
+        
+        <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#portfolio" class="px-8 py-3 border border-yoji-gold text-yoji-gold hover:bg-yoji-gold hover:text-black font-bold rounded-full transition-all duration-300 flex items-center justify-center gap-2">
+            View Portfolio <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="px-8 py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-full transition-all duration-300 backdrop-blur-sm">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-yoji-gray">
+        <div class="w-6 h-10 border-2 border-yoji-gray rounded-full flex justify-center pt-2">
+          <div class="w-1 h-3 bg-yoji-gray rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[#23201d]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="relative">
+            <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative group">
+              <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark to-transparent opacity-60"></div>
+              <!-- PROFILE IMAGE -->
+              <img src="./images/profile.jpg" alt="Yoji Macadangdang" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"/>
+              <div class="absolute bottom-6 left-6 text-white">
+                <h3 class="text-2xl font-bold">Yoji Macadangdang</h3>
+                <p class="text-yoji-gold">CEO - TechLead</p>
+              </div>
+            </div>
+            <div class="absolute -z-10 top-10 -right-10 w-full h-full border-2 border-yoji-gold/20 rounded-2xl hidden md:block"></div>
+          </div>
+
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+              Our Vision & <span class="text-yoji-gold">Commitment</span>
+            </h2>
+            <div class="space-y-8">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="p-3 bg-white/5 rounded-lg">
+                    <i data-lucide="target" class="w-6 h-6 text-yoji-gold"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">Our Vision</h3>
+                  <p class="text-yoji-gray leading-relaxed">
+                    To be a trusted leader in technology solutions. We aim to make technology a force for empowerment, helping communities and businesses thrive in the digital age.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="p-3 bg-white/5 rounded-lg">
+                    <i data-lucide="users" class="w-6 h-6 text-yoji-teal"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">Why Choose Us</h3>
+                  <p class="text-yoji-gray leading-relaxed">
+                    Clients trust YojiTech because we focus on innovation, customer needs, and long-term value. Our services are scalable, affordable, and backed by proven expertise.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="p-3 bg-white/5 rounded-lg">
+                    <i data-lucide="lightbulb" class="w-6 h-6 text-yoji-purple"></i>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold text-white mb-2">Our Commitment</h3>
+                  <p class="text-yoji-gray leading-relaxed">
+                    We see every project as a partnership. YojiTech is committed to providing continuous support, clear communication, and solutions that grow with you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-yoji-dark relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-yoji-gold font-semibold tracking-widest uppercase mb-2">What We Do</h2>
+          <h3 class="text-3xl md:text-5xl font-bold text-white">Services Offered</h3>
+          <p class="mt-4 text-yoji-gray max-w-2xl mx-auto">
+            Affordable tech solutions and computer services to help individuals and small businesses stay connected and productive.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service Items -->
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="wifi" class="w-8 h-8 text-yoji-gold"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Network Setup</h4>
+            <p class="text-yoji-gray leading-relaxed">Professional installation and configuration of home and office networks for optimal speed and security.</p>
+          </div>
+
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="wrench" class="w-8 h-8 text-yoji-purple"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Computer Repair</h4>
+            <p class="text-yoji-gray leading-relaxed">Hardware and software troubleshooting, maintenance, and repair services for all major brands.</p>
+          </div>
+
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="monitor" class="w-8 h-8 text-yoji-teal"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Tech Consultation</h4>
+            <p class="text-yoji-gray leading-relaxed">Expert advice on technology upgrades, digital transformation, and IT strategy for small businesses.</p>
+          </div>
+
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="smartphone" class="w-8 h-8 text-pink-500"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Mobile App Design</h4>
+            <p class="text-yoji-gray leading-relaxed">User-centric UI/UX design for mobile applications, from wireframing to high-fidelity prototypes.</p>
+          </div>
+
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="layers" class="w-8 h-8 text-blue-400"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Branding & Identity</h4>
+            <p class="text-yoji-gray leading-relaxed">Comprehensive branding packages including logo design, business cards, and moodboards.</p>
+          </div>
+
+          <div class="group p-8 bg-white/5 border border-white/5 hover:border-yoji-gold/50 rounded-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="mb-6 inline-block p-4 bg-black/40 rounded-xl group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="pen-tool" class="w-8 h-8 text-orange-400"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4 group-hover:text-yoji-gold transition-colors">Print Media</h4>
+            <p class="text-yoji-gray leading-relaxed">Creative design for physical marketing materials like brochures, flyers, and calendars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-[#23201d]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Selected Works</h2>
+            <p class="text-yoji-gray">A collection of branding, code, and digital art.</p>
+          </div>
+          
+          <div class="flex flex-wrap gap-2" id="portfolio-filters">
+            <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-yoji-gold text-black" data-filter="all">All</button>
+            <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white/5 text-yoji-gray hover:bg-white/10 hover:text-white" data-filter="branding">Branding</button>
+            <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white/5 text-yoji-gray hover:bg-white/10 hover:text-white" data-filter="ui-ux">UI/UX</button>
+            <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white/5 text-yoji-gray hover:bg-white/10 hover:text-white" data-filter="print">Print</button>
+            <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-white/5 text-yoji-gray hover:bg-white/10 hover:text-white" data-filter="art">Digital Art</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+          
+          <!-- Item 1 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-yoji-teal" data-category="ui-ux">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 1 -->
+              <img src="./images/mobile_app.jpg" alt="Mobile App" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">UI/UX</span>
+              <h3 class="text-xl font-bold text-white mb-2">Mobile App Prototype</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">High-fidelity login and signup flow design featuring a dark theme with teal and gold accents.</p>
+            </div>
+            <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">UI/UX</span>
+               <h3 class="text-xl font-bold text-white mb-2">Mobile App Prototype</h3>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-blue-500" data-category="print">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 2 -->
+              <img src="./images/calendar_2026.jpg" alt="Calendar" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+              <h3 class="text-xl font-bold text-white mb-2">2026 Calendar Design</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">Corporate calendar design for 2026 featuring minimalist typography and professional layout.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+               <h3 class="text-xl font-bold text-white mb-2">2026 Calendar Design</h3>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-yoji-gold" data-category="branding">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 3 -->
+              <img src="./images/business_card.jpg" alt="Business Card" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+              <h3 class="text-xl font-bold text-white mb-2">Sleek Business Card</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">Linear, minimalist dark business card design with gold wave elements.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+               <h3 class="text-xl font-bold text-white mb-2">Sleek Business Card</h3>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-yoji-purple" data-category="branding">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 4 -->
+              <img src="./images/logo_design.jpg" alt="3D Logo" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+              <h3 class="text-xl font-bold text-white mb-2">Taurus 3D Logo</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">3D rendered Taurus symbol logo variations in Grey and Purple.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+               <h3 class="text-xl font-bold text-white mb-2">Taurus 3D Logo</h3>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-yoji-gray" data-category="print">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 5 -->
+              <img src="./images/brochure.jpg" alt="Brochure" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+              <h3 class="text-xl font-bold text-white mb-2">Services Brochure</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">Detailed infographic brochure explaining YojiTech vision and services.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+               <h3 class="text-xl font-bold text-white mb-2">Services Brochure</h3>
+            </div>
+          </div>
+
+           <!-- Item 6 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-yellow-400" data-category="print">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 6 -->
+              <img src="./images/flyer.jpg" alt="Flyer" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+              <h3 class="text-xl font-bold text-white mb-2">Promotional Flyer</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">"Ready to Push Your Limits?" promotional flyer for tech services.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Print</span>
+               <h3 class="text-xl font-bold text-white mb-2">Promotional Flyer</h3>
+            </div>
+          </div>
+
+           <!-- Item 7 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-stone-400" data-category="branding">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 7 -->
+              <img src="./images/moodboard.jpg" alt="Moodboard" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+              <h3 class="text-xl font-bold text-white mb-2">Branding Moodboard</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">Color palette and texture exploration featuring earth tones.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Branding</span>
+               <h3 class="text-xl font-bold text-white mb-2">Branding Moodboard</h3>
+            </div>
+          </div>
+
+           <!-- Item 8 -->
+          <div class="portfolio-item group relative overflow-hidden rounded-xl bg-yoji-dark border-t-4 border-pink-500" data-category="art">
+            <div class="aspect-w-4 aspect-h-3 overflow-hidden h-64">
+              <!-- IMAGE 8 -->
+              <img src="./images/wallpaper.jpg" alt="Wallpaper" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"/>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-yoji-dark via-yoji-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Digital Art</span>
+              <h3 class="text-xl font-bold text-white mb-2">Abstract Wallpaper</h3>
+              <p class="text-sm text-gray-300 line-clamp-3">Digital abstract art created using MS Paint style techniques.</p>
+            </div>
+             <div class="p-6 md:hidden">
+               <span class="text-xs font-bold text-yoji-gold tracking-wider uppercase mb-1">Digital Art</span>
+               <h3 class="text-xl font-bold text-white mb-2">Abstract Wallpaper</h3>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-yoji-dark border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto bg-white/5 rounded-3xl p-8 md:p-16 border border-white/10 backdrop-blur-sm relative overflow-hidden">
+          <!-- Wavy Decoration -->
+          <div class="absolute top-0 right-0 w-64 h-full opacity-10 pointer-events-none">
+             <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" class="text-yoji-gold h-full w-full">
+               <path d="M0 20 Q 50 100 100 20" stroke-width="2" />
+               <path d="M0 40 Q 50 120 100 40" stroke-width="2" />
+               <path d="M0 60 Q 50 140 100 60" stroke-width="2" />
+             </svg>
+          </div>
+
+          <div class="relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Let's Create Something Great</h2>
+            <p class="text-yoji-gray text-lg mb-12 max-w-2xl mx-auto">
+              Ready to start your project or need technical support? 
+              Reach out to us today to learn more about our services.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <a href="mailto:yojitech@work.com" class="flex flex-col items-center group">
+                <div class="w-16 h-16 bg-yoji-dark rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 border border-white/10 group-hover:border-yoji-gold">
+                  <i data-lucide="mail" class="w-6 h-6 text-yoji-cream group-hover:text-yoji-gold transition-colors"></i>
+                </div>
+                <h3 class="text-white font-semibold mb-1">Email</h3>
+                <p class="text-yoji-gray text-sm">yojitech@work.com</p>
+                <p class="text-yoji-gray text-xs mt-1">yojimacadangdang@gmail.com</p>
+              </a>
+
+              <a href="tel:+639772657763" class="flex flex-col items-center group">
+                <div class="w-16 h-16 bg-yoji-dark rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 border border-white/10 group-hover:border-yoji-gold">
+                  <i data-lucide="phone" class="w-6 h-6 text-yoji-cream group-hover:text-yoji-gold transition-colors"></i>
+                </div>
+                <h3 class="text-white font-semibold mb-1">Phone</h3>
+                <p class="text-yoji-gray text-sm">+63 977 265 7763</p>
+                <p class="text-yoji-gray text-sm">266 - 9152</p>
+              </a>
+
+              <div class="flex flex-col items-center group">
+                <div class="w-16 h-16 bg-yoji-dark rounded-full flex items-center justify-center mb-4 border border-white/10 group-hover:border-yoji-gold">
+                  <i data-lucide="map-pin" class="w-6 h-6 text-yoji-cream group-hover:text-yoji-gold transition-colors"></i>
+                </div>
+                <h3 class="text-white font-semibold mb-1">Location</h3>
+                <p class="text-yoji-gray text-sm">12-B Carlock St. C.C.</p>
+                <p class="text-yoji-gray text-sm">Cebu City</p>
+              </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-white/10">
+               <a href="https://www.yojitech.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-yoji-gold hover:text-white transition-colors">
+                 www.yojitech.com <i data-lucide="external-link" class="w-4 h-4"></i>
+               </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-yoji-gray text-sm border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4">
+        <p>&copy; <span id="year"></span> YojiTech. All rights reserved.</p>
+        <p class="mt-2 text-xs opacity-50">Not Just Tech. YojiTech.</p>
+      </div>
+    </footer>
+
+    <!-- Main Logic Script -->
+    <script src="index.js"></script>
+  </body>
+</html>
